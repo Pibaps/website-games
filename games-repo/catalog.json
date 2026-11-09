@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-11-09T10:48:44.108Z",
+  "totalGames": 4,
+  "recent": [
+    {
+      "id": "formula1.com/index__40d5ac08",
+      "url": "https://formula1.com/",
+      "title": "F1 LAS VEGAS MAD DASH",
+      "instruction": "DODGE THE HEADLINES AND COLLECT THE MENU ITEMS!",
+      "pioneer": "Pibaps",
+      "model": "openrouter/free",
+      "createdAt": "2026-11-09T10:47:08.171Z"
+    },
+    {
+      "id": "fr.wikipedia.org/wiki_ornithorynque__8f3a19c2",
+      "url": "https://fr.wikipedia.org/wiki/Ornithorynque",
+      "title": "Ornithorynque Défense Tactique",
+      "instruction": "REPOUSSE LES NATURALISTES !",
+      "pioneer": "Pibaps",
+      "model": "anthropic/claude-sonnet-4-5",
+      "createdAt": "2026-11-08T22:50:00Z"
+    },
+    {
+      "id": "news.ycombinator.com/index__a1b2c3d4",
+      "url": "https://news.ycombinator.com/",
+      "title": "Hacker News Upvote Breaker",
+      "instruction": "CASSE LES LIENS AVEC LE CURSEUR !",
+      "pioneer": "CyberArcade",
+      "model": "google/gemini-2.5-pro",
+      "createdAt": "2026-11-08T23:10:00Z"
+    },
+    {
+      "id": "example.com/index__e5f6a7b8",
+      "url": "https://example.com/",
+      "title": "Pluie de Mots Cosmique",
+      "instruction": "ATTRAPE LES MOTS DU SITE !",
+      "pioneer": "RetroMaster",
+      "model": "openai/gpt-4o",
+      "createdAt": "2026-11-08T23:30:00Z"
+    }
+  ]
+}

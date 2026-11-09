@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "id": "formula1.com/index__40d5ac08",
+  "url": "https://formula1.com/",
+  "createdAt": "2026-11-09T10:47:08.171Z",
+  "pioneer": {
+    "username": "Pibaps",
+    "model": "openrouter/free",
+    "visionUsed": false
+  },
+  "meta": {
+    "title": "F1 LAS VEGAS MAD DASH",
+    "instruction": "DODGE THE HEADLINES AND COLLECT THE MENU ITEMS!",
+    "description": "Drive your Las Vegas car vertically using Arrow Keys/WASD. Grab menu items like Tickets, Arcade, and Store for points, but swerve to avoid chaotic news headlines about Piastri and Verstappen! Score 150 to win the race.",
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "tags": [
+      "runner",
+      "arcade",
+      "f1",
+      "cloned-dom",
+      "humour"
+    ]
+  },
+  "requirements": {
+    "requiredSelectors": [
+      "div.flex > div.flex > a.flex",
+      "div.hidden > div.flex > a:nth-of-type(3)",
+      "span:nth-of-type(3) > span > a"
+    ],
+    "minMatchRatio": 0.5
+  },
+  "script": "function createGame(wa) {\n    const vw = wa.viewport.width;\n    const vh = wa.viewport.height;\n\n    let score = 0;\n    let lives = 3;\n    wa.ui.setStat(\"Score\", score);\n    wa.ui.setStat(\"Lives\", lives);\n\n    const playerSelector = \"div.flex > div.flex > a.flex\";\n    const collectibleSelectors = [\n        \"div.hidden > div.flex > a:nth-of-type(1)\",\n        \"div.hidden > div.flex > a:nth-of-type(2)\",\n        \"div.hidden > div.flex > a:nth-of-type(3)\",\n        \"div.hidden > div.flex > a:nth-of-type(4)\",\n        \"div.hidden > div.flex > a:nth-of-type(5)\",\n        \"div.hidden > div.flex > a:nth-of-type(6)\",\n        \"div.hidden > div.flex > a:nth-of-type(7)\"\n    ];\n    const obstacleSelectors = [\n        \"span:nth-of-type(3) > span > a\",\n        \"div:nth-of-type(1) > span:nth-of-type(2) > a\",\n        \"div:nth-of-type(2) > span:nth-of-type(2) > a\",\n        \"div:nth-of-type(3) > span:nth-of-type(2) > a\",\n        \"div:nth-of-type(4) > span:nth-of-type(2) > a\"\n    ];\n\n    let player = wa.dom.cloneElement(playerSelector, 150, vh / 2);\n    if (!player) {\n        player = wa.spawn.sprite({\n            x: 150, y: vh / 2, width: 120, height: 45,\n            text: \"LAS VEGAS CAR 🏎️\", color: \"#ffffff\", bg: \"#000000\", borderRadius: \"10px\"\n        });\n    }\n    player.x = 150;\n    player.y = vh / 2;\n    player.width = Math.max(player.width, 120);\n    player.height = Math.max(player.height, 45);\n    player.data = player.data || {};\n    player.data.type = 'player';\n\n    player.enableKeyboardControl(420, 'vertical');\n\n    const activeEntities = [];\n\n    wa.every(0.7, () => {\n        const isCollectible = Math.random() > 0.4;\n        const selectorList = isCollectible ? collectibleSelectors : obstacleSelectors;\n        const selector = wa.random.pick(selectorList);\n        const y = wa.random.int(60, vh - 60);\n\n        let entity = wa.dom.cloneElement(selector, vw + 50, y);\n        if (!entity) {\n            entity = wa.spawn.sprite({\n                x: vw + 50, y: y,\n                width: 140, height: 40,\n                text: isCollectible ? \"MENU ITEM\" : \"CHAOS HEADLINE\",\n                color: isCollectible ? \"#00ff00\" : \"#ff0000\",\n                bg: \"#111111\",\n                physics: true\n            });\n        }\n\n        entity.vx = -wa.random.int(120, 260);\n        entity.vy = wa.random.float(-15, 15);\n        entity.data = entity.data || {};\n        entity.data.type = isCollectible ? 'collectible' : 'obstacle';\n        entity.data.scoreVal = isCollectible ? 15 : 0;\n\n        activeEntities.push(entity);\n    });\n\n    wa.onUpdate((dt, elapsed) => {\n        for (let i = activeEntities.length - 1; i >= 0; i--) {\n            const ent = activeEntities[i];\n            if (ent.destroyed) {\n                activeEntities.splice(i, 1);\n                continue;\n            }\n\n            ent.x += ent.vx * dt;\n            ent.y += ent.vy * dt;\n\n            if (ent.y < 40) ent.y = 40;\n            if (ent.y > vh - 40) ent.y = vh - 40;\n\n            if (ent.x < -100) {\n                ent.destroy();\n                activeEntities.splice(i, 1);\n                continue;\n            }\n\n            if (wa.physics.overlaps(player, ent)) {\n                if (ent.data.type === 'collectible') {\n                    score += ent.data.scoreVal || 15;\n                    wa.ui.setStat(\"Score\", score);\n                    wa.sound.play('coin');\n                    wa.fx.floatingText(ent.x, ent.y, \"+MENU!\", \"#00ff00\");\n                    ent.destroy();\n                    activeEntities.splice(i, 1);\n                } else if (ent.data.type === 'obstacle') {\n                    lives--;\n                    wa.ui.setStat(\"Lives\", lives);\n                    wa.sound.play('explosion');\n                    wa.fx.shake(12, 350);\n                    wa.fx.particles(ent.x, ent.y, { count: 20, color: \"#ff0000\", emoji: \"💥\" });\n                    ent.destroy();\n                    activeEntities.splice(i, 1);\n\n                    if (lives <= 0) {\n                        wa.ui.gameOver(\"Race Over! Piastri crashed your car. Final Score: \" + score);\n                    }\n                }\n            }\n        }\n\n        if (score >= 150) {\n            wa.ui.victory(\"Victory! You survived the Vegas Dash. Score: \" + score);\n        }\n    });\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "id": "fr.wikipedia.org/wiki_ornithorynque__8f3a19c2",
+  "url": "https://fr.wikipedia.org/wiki/Ornithorynque",
+  "createdAt": "2026-11-08T22:50:00Z",
+  "pioneer": {
+    "username": "Pibaps",
+    "model": "anthropic/claude-sonnet-4-5",
+    "visionUsed": true
+  },
+  "meta": {
+    "title": "Ornithorynque Défense Tactique",
+    "instruction": "REPOUSSE LES NATURALISTES !",
+    "description": "Les scientifiques du 18e siècle croient que tu es un canular ! Utilise l'image de l'ornithorynque pour tirer des aiguillons venimeux sur les paragraphes sceptiques avant qu'ils n'atteignent le sommaire.",
+    "controls": ["mouse", "click"],
+    "tags": ["shooter", "absurde", "wikipedia"]
+  },
+  "requirements": {
+    "requiredSelectors": [
+      "h1#firstHeading",
+      ".infobox img",
+      "#mw-content-text p"
+    ],
+    "minMatchRatio": 0.66
+  },
+  "script": "function createGame(wa) {\n  let score = 0;\n  let lives = 3;\n  wa.ui.setStat('Score', score);\n  wa.ui.setStat('Vies', '❤️❤️❤️');\n  wa.ui.announce('DÉFENDS LE TITRE !', 2000);\n\n  const title = wa.dom.fromSelector('h1') || wa.spawn.sprite({\n    x: wa.viewport.width / 2, y: 80, text: 'TITRE DU SITE', bg: '#222', color: '#fff'\n  });\n\n  const paragraphs = wa.dom.fromSelectorAll('p', { limit: 15 });\n  const bullets = [];\n  const activeEnemies = [];\n\n  const player = wa.dom.fromSelector('img, button') || wa.spawn.sprite({\n    x: wa.viewport.width / 2, y: wa.viewport.height - 100, emoji: '🛡️'\n  });\n  player.followMouse(0.25);\n\n  wa.every(1.5, () => {\n    const candidate = wa.random.pick(paragraphs);\n    if (candidate && !candidate.data.active) {\n      candidate.data.active = true;\n      candidate.data.hp = 3;\n      candidate.tint('#ff4444');\n      activeEnemies.push(candidate);\n      wa.sound.play('alarm');\n    }\n  });\n\n  wa.onUpdate((dt) => {\n    if (wa.input.mouse.justPressed) {\n      const b = wa.spawn.projectile({\n        from: player,\n        to: title,\n        angle: -Math.PI / 2,\n        speed: 550,\n        emoji: '⚡'\n      });\n      bullets.push(b);\n      wa.sound.play('shoot');\n    }\n\n    for (let i = activeEnemies.length - 1; i >= 0; i--) {\n      const enemy = activeEnemies[i];\n      wa.physics.moveTowards(enemy, title, 90);\n\n      if (wa.physics.overlaps(enemy, title)) {\n        enemy.destroy({ explode: true });\n        activeEnemies.splice(i, 1);\n        lives--;\n        wa.fx.shake(12, 300);\n        wa.sound.play('explosion');\n        wa.ui.setStat('Vies', '❤️'.repeat(Math.max(0, lives)));\n        if (lives <= 0) {\n          wa.ui.gameOver('Le titre principal a été dévoré par le texte !');\n        }\n      }\n    }\n  });\n\n  wa.physics.onCollide(bullets, activeEnemies, (bullet, enemy) => {\n    bullet.destroy();\n    enemy.data.hp -= 1;\n    wa.fx.particles(bullet.x, bullet.y, { count: 8, color: '#ffcc00' });\n    wa.sound.play('hit');\n\n    if (enemy.data.hp <= 0) {\n      score += 100;\n      wa.ui.setStat('Score', score);\n      wa.fx.floatingText(enemy.x, enemy.y, '+100', '#00ff88');\n      enemy.destroy({ explode: true });\n      const idx = activeEnemies.indexOf(enemy);\n      if (idx !== -1) activeEnemies.splice(idx, 1);\n      wa.sound.play('coin');\n    }\n  });\n}"
+}

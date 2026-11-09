@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "WebArcade — Le Web en Salle d'Arcade",
+  "version": "1.0.0",
+  "description": "Transforme chaque page web en un mini-jeu d'arcade sur-mesure généré par IA à partir des vrais éléments du DOM.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "WebArcade — Explorateur & Réglages",
+    "default_popup": "popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/index.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

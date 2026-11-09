@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebArcade — Explorateur & Réglages</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="wa-header">
+      <div class="wa-brand">
+        <span class="wa-logo">🕹️</span>
+        <div>
+          <h1>WebArcade</h1>
+          <p class="wa-subtitle">Le Web entier transformé en salle d'arcade</p>
+        </div>
+      </div>
+      <button id="btn-random-page" class="btn-random" title="Ouvrir une page de jeu aléatoire">
+        🎲 Page Aléatoire
+      </button>
+    </header>
+
+    <nav class="wa-tabs">
+      <button class="wa-tab active" data-tab="tab-current">📍 Page Actuelle</button>
+      <button class="wa-tab" data-tab="tab-explorer">🌍 Explorateur</button>
+      <button class="wa-tab" data-tab="tab-settings">⚙️ Réglages</button>
+    </nav>
+
+    <!-- ONGLET 1 : PAGE ACTUELLE -->
+    <main id="tab-current" class="wa-panel active">
+      <div id="current-page-card" class="status-card">
+        <div class="status-badge" id="page-status-badge">Analyse de l'onglet...</div>
+        <h2 id="page-game-title">Chargement...</h2>
+        <p id="page-game-desc" class="muted">Vérification de la cartouche sur cette URL.</p>
+
+        <div id="pioneer-signature" class="pioneer-box hidden">
+          <span>👑 Pionnier : <strong id="sig-username">@Anonyme</strong></span>
+          <span>🤖 Modèle : <code id="sig-model">gemini</code></span>
+        </div>
+
+        <div class="action-row" id="current-actions">
+          <button id="btn-play-now" class="btn-primary hidden">🎮 Jouer maintenant !</button>
+          <button id="btn-generate-now" class="btn-pioneer">✨ Générer le jeu de cette page</button>
+          <button id="btn-regenerate" class="btn-secondary hidden">🔄 Régénérer / Signaler</button>
+        </div>
+      </div>
+
+      <div class="demo-bar">
+        <span>Tester le moteur localement :</span>
+        <div class="demo-buttons">
+          <button class="btn-mini" data-demo="0">🦫 Shooter</button>
+          <button class="btn-mini" data-demo="1">🔥 Breakout</button>
+          <button class="btn-mini" data-demo="2">🧲 Mots</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ONGLET 2 : EXPLORATEUR COMMUNAUTAIRE -->
+    <section id="tab-explorer" class="wa-panel">
+      <div class="explorer-header">
+        <span id="catalog-count">0 jeux publiés</span>
+        <button id="btn-refresh-catalog" class="btn-mini">↻ Actualiser</button>
+      </div>
+      <div id="catalog-list" class="catalog-list"></div>
+    </section>
+
+    <!-- ONGLET 3 : RÉGLAGES -->
+    <section id="tab-settings" class="wa-panel">
+      <div class="form-group">
+        <label for="input-username">Pseudo Pionnier (Signature publique)</label>
+        <input id="input-username" type="text" placeholder="Ex: Pibaps" maxlength="40" />
+      </div>
+
+      <div class="form-group">
+        <label for="select-model">Modèle IA par défaut</label>
+        <select id="select-model"></select>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input id="check-vision" type="checkbox" />
+          <span>📸 Mode DOM + Vision (inclure un screenshot de la page)</span>
+        </label>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input id="check-auto-arcade" type="checkbox" />
+          <span>⚡ Mode Arcade Auto (lancer automatiquement les jeux existants)</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="input-server-url">URL du Micro-Proxy WebArcade</label>
+        <input id="input-server-url" type="url" placeholder="http://localhost:3847" />
+      </div>
+
+      <button id="btn-save-settings" class="btn-primary full-width">💾 Enregistrer les réglages</button>
+      <div id="settings-saved-toast" class="saved-toast hidden">✅ Réglages sauvegardés !</div>
+    </section>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
